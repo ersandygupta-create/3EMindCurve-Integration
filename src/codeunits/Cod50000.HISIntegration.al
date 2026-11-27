@@ -372,142 +372,142 @@ codeunit 50000 "3E HIS Integration Mgmt."
 
     END;
 
-    procedure InitGenJnlLineRevenueStaging()
-    var
-        GenJournalLine: Record "Gen. Journal Line";
-        HISGLAccountMapping: Record "3E HIS GL Accounts Mapping";
-        intLineNo: Integer;
-        MOPLbl: Label 'MOP Setup not found for Mode of payment %1.';
-        DocumentTypeLbl: Label 'Setup not found for Document Type %1.';
-    begin
-        IntegrationSetup.GET();
-        IntegrationSetup.TESTFIELD("Integration Enabled", TRUE);
-        IntegrationSetup.TESTFIELD("Revenue Creation Enabled", TRUE);
-        IntegrationSetup.TESTFIELD("Vendor Gen. Bus. Posting Group");
-        IntegrationSetup.TESTFIELD("Custom Gen. Bus. Posting Group");
+    // procedure InitGenJnlLineRevenueStaging()
+    // var
+    //     GenJournalLine: Record "Gen. Journal Line";
+    //     HISGLAccountMapping: Record "3E HIS GL Accounts Mapping";
+    //     intLineNo: Integer;
+    //     MOPLbl: Label 'MOP Setup not found for Mode of payment %1.';
+    //     DocumentTypeLbl: Label 'Setup not found for Document Type %1.';
+    // begin
+    //     IntegrationSetup.GET();
+    //     IntegrationSetup.TESTFIELD("Integration Enabled", TRUE);
+    //     IntegrationSetup.TESTFIELD("Revenue Creation Enabled", TRUE);
+    //     IntegrationSetup.TESTFIELD("Vendor Gen. Bus. Posting Group");
+    //     IntegrationSetup.TESTFIELD("Custom Gen. Bus. Posting Group");
 
-        IntegrationSetupLine.Reset();
-        IntegrationSetupLine.SetRange(Type, IntegrationSetupLine.Type::Revenue);
-        IntegrationSetupLine.FindFirst();
-        IntegrationSetupLine.TestField("General Journal Template Code");
-        IntegrationSetupLine.TestField("General Journal Batch Code");
+    //     IntegrationSetupLine.Reset();
+    //     IntegrationSetupLine.SetRange(Type, IntegrationSetupLine.Type::Revenue);
+    //     IntegrationSetupLine.FindFirst();
+    //     IntegrationSetupLine.TestField("General Journal Template Code");
+    //     IntegrationSetupLine.TestField("General Journal Batch Code");
 
-        IF NOT (IntegrationSetup."Integration Enabled") AND (IntegrationSetup."Revenue Creation Enabled") THEN
-            EXIT;
+    //     IF NOT (IntegrationSetup."Integration Enabled") AND (IntegrationSetup."Revenue Creation Enabled") THEN
+    //         EXIT;
 
 
-        HISRevenueStaging.RESET();
-        HISRevenueStaging.SETFILTER(HISRevenueStaging."General Entries Created", '%1', FALSE);
-        HISRevenueStaging.SETFILTER(HISRevenueStaging.Amount, '<>%1', 0);
-        HISRevenueStaging.SetFilter("Error Description", '%1', '');
-        IF HISRevenueStaging.FINDSET() THEN
-            REPEAT
-                GenJournalLine.RESET();
-                GenJournalLine.SETRANGE("Journal Template Name", IntegrationSetupLine."General Journal Template Code");
-                GenJournalLine.SETRANGE("Journal Batch Name", IntegrationSetupLine."General Journal Batch Code");
-                IF GenJournalLine.FINDLAST() THEN
-                    intLineNo := GenJournalLine."Line No."
-                ELSE
-                    intLineNo := 10000;
+    //     HISRevenueStaging.RESET();
+    //     HISRevenueStaging.SETFILTER(HISRevenueStaging."General Entries Created", '%1', FALSE);
+    //     HISRevenueStaging.SETFILTER(HISRevenueStaging.Amount, '<>%1', 0);
+    //     HISRevenueStaging.SetFilter("Error Description", '%1', '');
+    //     IF HISRevenueStaging.FINDSET() THEN
+    //         REPEAT
+    //             GenJournalLine.RESET();
+    //             GenJournalLine.SETRANGE("Journal Template Name", IntegrationSetupLine."General Journal Template Code");
+    //             GenJournalLine.SETRANGE("Journal Batch Name", IntegrationSetupLine."General Journal Batch Code");
+    //             IF GenJournalLine.FINDLAST() THEN
+    //                 intLineNo := GenJournalLine."Line No."
+    //             ELSE
+    //                 intLineNo := 10000;
 
-                GenJournalLine.INIT();
-                GenJournalLine.VALIDATE(GenJournalLine."Journal Template Name", IntegrationSetupLine."General Journal Template Code");
-                GenJournalLine.VALIDATE(GenJournalLine."Journal Batch Name", IntegrationSetupLine."General Journal Batch Code");
-                intLineNo += 10000;
-                GenJournalLine."Line No." := intLineNo;
-                GenJournalLine.VALIDATE("Document Type", HISRevenueStaging."Document Type");
-                GenJournalLine.VALIDATE("Document No.", HISRevenueStaging."Document No.");
-                GenJournalLine.VALIDATE("Posting Date", HISRevenueStaging."Document Date");
+    //             GenJournalLine.INIT();
+    //             GenJournalLine.VALIDATE(GenJournalLine."Journal Template Name", IntegrationSetupLine."General Journal Template Code");
+    //             GenJournalLine.VALIDATE(GenJournalLine."Journal Batch Name", IntegrationSetupLine."General Journal Batch Code");
+    //             intLineNo += 10000;
+    //             GenJournalLine."Line No." := intLineNo;
+    //             GenJournalLine.VALIDATE("Document Type", HISRevenueStaging."Document Type");
+    //             GenJournalLine.VALIDATE("Document No.", HISRevenueStaging."Document No.");
+    //             GenJournalLine.VALIDATE("Posting Date", HISRevenueStaging."Document Date");
 
-                HISGLAccountMapping.Reset();
-                HISGLAccountMapping.SetRange(Type, HISGLAccountMapping.Type::MOP);
-                HISGLAccountMapping.SetRange("MOP Code", HISRevenueStaging."Mode of Payment");
-                if HISGLAccountMapping.FindFirst() then begin
+    //             HISGLAccountMapping.Reset();
+    //             HISGLAccountMapping.SetRange(Type, HISGLAccountMapping.Type::MOP);
+    //             HISGLAccountMapping.SetRange("MOP Code", HISRevenueStaging."Mode of Payment");
+    //             if HISGLAccountMapping.FindFirst() then begin
 
-                    GenJournalLine.VALIDATE("Account Type", HISGLAccountMapping."Account Type");
-                    GenJournalLine.VALIDATE("Account No.", HISGLAccountMapping."Account No.");
-                end ELSE
-                    Error(MOPLbl, HISRevenueStaging."Mode of Payment");
+    //                 GenJournalLine.VALIDATE("Account Type", HISGLAccountMapping."Account Type");
+    //                 GenJournalLine.VALIDATE("Account No.", HISGLAccountMapping."Account No.");
+    //             end ELSE
+    //                 Error(MOPLbl, HISRevenueStaging."Mode of Payment");
 
-                GenJournalLine.VALIDATE(Amount, HISRevenueStaging.Amount);
-                GenJournalLine.VALIDATE("Bal. Account Type", GenJournalLine."Bal. Account Type"::"G/L Account");
-                GenJournalLine.VALIDATE("Cheque Date", HISRevenueStaging."Cheque Date");
-                GenJournalLine.VALIDATE("Cheque No.", COPYSTR(HISRevenueStaging."Cheque No.", 1, 10));
-                if HISRevenueStaging."Shortcut Dimension 1 Code" <> '' then begin
-                    //GenJournalLine.VALIDATE("Location Code", HISRevenueStaging."Shortcut Dimension 1 Code");
-                    GenJournalLine.VALIDATE("Shortcut Dimension 1 Code", HISRevenueStaging."Shortcut Dimension 1 Code");
-                end;
+    //             GenJournalLine.VALIDATE(Amount, HISRevenueStaging.Amount);
+    //             GenJournalLine.VALIDATE("Bal. Account Type", GenJournalLine."Bal. Account Type"::"G/L Account");
+    //             GenJournalLine.VALIDATE("Cheque Date", HISRevenueStaging."Cheque Date");
+    //             GenJournalLine.VALIDATE("Cheque No.", COPYSTR(HISRevenueStaging."Cheque No.", 1, 10));
+    //             if HISRevenueStaging."Shortcut Dimension 1 Code" <> '' then begin
+    //                 //GenJournalLine.VALIDATE("Location Code", HISRevenueStaging."Shortcut Dimension 1 Code");
+    //                 GenJournalLine.VALIDATE("Shortcut Dimension 1 Code", HISRevenueStaging."Shortcut Dimension 1 Code");
+    //             end;
 
-                if HISRevenueStaging."Shortcut Dimension 1 Code" <> '' then
-                    GenJournalLine.VALIDATE("Shortcut Dimension 2 Code", GetMappedDimension(HISRevenueStaging."Shortcut Dimension 2 Code"));
+    //             if HISRevenueStaging."Shortcut Dimension 1 Code" <> '' then
+    //                 GenJournalLine.VALIDATE("Shortcut Dimension 2 Code", GetMappedDimension(HISRevenueStaging."Shortcut Dimension 2 Code"));
 
-                GenJournalLine.VALIDATE("External Document No.", HISRevenueStaging."External Document No.");
-                GenJournalLine."3E Narration" := COPYSTR(HISRevenueStaging."Line Narration", 1, 50);
-                GenJournalLine."3E HIS Module" := HISRevenueStaging."HIS Module";
-                GenJournalLine."3E HIS Document Type" := COPYSTR(HISRevenueStaging."HIS Document Type", 1, 60);
-                GenJournalLine."3E UTR No." := HISRevenueStaging."Cheque No.";
-                GenJournalLine."3E Sub Group Code" := HISRevenueStaging."Sub Group";
-                GenJournalLine."3E Receipt No." := COPYSTR(HISRevenueStaging."Receipt No.", 1, 20);
-                GenJournalLine."3E UHID" := HISRevenueStaging.UHID;
-                GenJournalLine."3E Validation Key" := HISRevenueStaging."Validation HIS Key";
-                GenJournalLine."3E Store Code" := HISRevenueStaging."Store Code";
-                GenJournalLine."3E Patient Name" := HISRevenueStaging."Patient Name";
-                GenJournalLine."3E Transaction Type" := HISRevenueStaging.TRANSACTION_TYPE;
-                GenJournalLine."3E Encounter No." := HISRevenueStaging."Encounter No.";
-                GenJournalLine.INSERT();
+    //             GenJournalLine.VALIDATE("External Document No.", HISRevenueStaging."External Document No.");
+    //             GenJournalLine."3E Narration" := COPYSTR(HISRevenueStaging."Line Narration", 1, 50);
+    //             GenJournalLine."3E HIS Module" := HISRevenueStaging."HIS Module";
+    //             GenJournalLine."3E HIS Document Type" := COPYSTR(HISRevenueStaging."HIS Document Type", 1, 60);
+    //             GenJournalLine."3E UTR No." := HISRevenueStaging."Cheque No.";
+    //             GenJournalLine."3E Sub Group Code" := HISRevenueStaging."Sub Group";
+    //             GenJournalLine."3E Receipt No." := COPYSTR(HISRevenueStaging."Receipt No.", 1, 20);
+    //             GenJournalLine."3E UHID" := HISRevenueStaging.UHID;
+    //             GenJournalLine."3E Validation Key" := HISRevenueStaging."Validation HIS Key";
+    //             GenJournalLine."3E Store Code" := HISRevenueStaging."Store Code";
+    //             GenJournalLine."3E Patient Name" := HISRevenueStaging."Patient Name";
+    //             GenJournalLine."3E Transaction Type" := HISRevenueStaging.TRANSACTION_TYPE;
+    //             GenJournalLine."3E Encounter No." := HISRevenueStaging."Encounter No.";
+    //             GenJournalLine.INSERT();
 
-                GenJournalLine.INIT();
-                GenJournalLine.VALIDATE(GenJournalLine."Journal Template Name", IntegrationSetupLine."General Journal Template Code");
-                GenJournalLine.VALIDATE(GenJournalLine."Journal Batch Name", IntegrationSetupLine."General Journal Batch Code");
-                intLineNo += 10000;
-                GenJournalLine."Line No." := intLineNo;
-                GenJournalLine.VALIDATE("Document Type", HISRevenueStaging."Document Type");
-                GenJournalLine.VALIDATE("Document No.", HISRevenueStaging."Document No.");
-                GenJournalLine.VALIDATE("Posting Date", HISRevenueStaging."Document Date");
+    //             GenJournalLine.INIT();
+    //             GenJournalLine.VALIDATE(GenJournalLine."Journal Template Name", IntegrationSetupLine."General Journal Template Code");
+    //             GenJournalLine.VALIDATE(GenJournalLine."Journal Batch Name", IntegrationSetupLine."General Journal Batch Code");
+    //             intLineNo += 10000;
+    //             GenJournalLine."Line No." := intLineNo;
+    //             GenJournalLine.VALIDATE("Document Type", HISRevenueStaging."Document Type");
+    //             GenJournalLine.VALIDATE("Document No.", HISRevenueStaging."Document No.");
+    //             GenJournalLine.VALIDATE("Posting Date", HISRevenueStaging."Document Date");
 
-                HISGLAccountMapping.Reset();
-                HISGLAccountMapping.SetRange("Service/Station Head", HISRevenueStaging."HIS Document Type");
-                if HISGLAccountMapping.FindFirst() then begin
+    //             HISGLAccountMapping.Reset();
+    //             HISGLAccountMapping.SetRange("Service/Station Head", HISRevenueStaging."HIS Document Type");
+    //             if HISGLAccountMapping.FindFirst() then begin
 
-                    GenJournalLine.VALIDATE("Account Type", HISGLAccountMapping."Account Type");
-                    GenJournalLine.VALIDATE("Account No.", HISGLAccountMapping."Account No.");
-                end ELSE
-                    Error(DocumentTypeLbl, HISRevenueStaging."HIS Document Type");
+    //                 GenJournalLine.VALIDATE("Account Type", HISGLAccountMapping."Account Type");
+    //                 GenJournalLine.VALIDATE("Account No.", HISGLAccountMapping."Account No.");
+    //             end ELSE
+    //                 Error(DocumentTypeLbl, HISRevenueStaging."HIS Document Type");
 
-                GenJournalLine.VALIDATE(Amount, -HISRevenueStaging.Amount);
-                GenJournalLine.validate("Bal. Account Type", GenJournalLine."Bal. Account Type"::"G/L Account");
-                GenJournalLine.VALIDATE("Cheque Date", HISRevenueStaging."Cheque Date");
-                GenJournalLine.VALIDATE("Cheque No.", COPYSTR(HISRevenueStaging."Cheque No.", 1, 10));
-                if HISRevenueStaging."Shortcut Dimension 1 Code" <> '' then begin
-                    //GenJournalLine.VALIDATE("Location Code", HISRevenueStaging."Shortcut Dimension 1 Code");
-                    GenJournalLine.VALIDATE("Shortcut Dimension 1 Code", HISRevenueStaging."Shortcut Dimension 1 Code");
-                end;
+    //             GenJournalLine.VALIDATE(Amount, -HISRevenueStaging.Amount);
+    //             GenJournalLine.validate("Bal. Account Type", GenJournalLine."Bal. Account Type"::"G/L Account");
+    //             GenJournalLine.VALIDATE("Cheque Date", HISRevenueStaging."Cheque Date");
+    //             GenJournalLine.VALIDATE("Cheque No.", COPYSTR(HISRevenueStaging."Cheque No.", 1, 10));
+    //             if HISRevenueStaging."Shortcut Dimension 1 Code" <> '' then begin
+    //                 //GenJournalLine.VALIDATE("Location Code", HISRevenueStaging."Shortcut Dimension 1 Code");
+    //                 GenJournalLine.VALIDATE("Shortcut Dimension 1 Code", HISRevenueStaging."Shortcut Dimension 1 Code");
+    //             end;
 
-                if HISRevenueStaging."Shortcut Dimension 1 Code" <> '' then
-                    GenJournalLine.VALIDATE("Shortcut Dimension 2 Code", GetMappedDimension(HISRevenueStaging."Shortcut Dimension 2 Code"));
+    //             if HISRevenueStaging."Shortcut Dimension 1 Code" <> '' then
+    //                 GenJournalLine.VALIDATE("Shortcut Dimension 2 Code", GetMappedDimension(HISRevenueStaging."Shortcut Dimension 2 Code"));
 
-                GenJournalLine.VALIDATE("External Document No.", HISRevenueStaging."External Document No.");
-                GenJournalLine."3E Narration" := COPYSTR(HISRevenueStaging."Line Narration", 1, 50);
-                GenJournalLine."3E HIS Module" := HISRevenueStaging."HIS Module";
-                GenJournalLine."3E HIS Document Type" := COPYSTR(HISRevenueStaging."HIS Document Type", 1, 60);
-                GenJournalLine."3E UTR No." := HISRevenueStaging."Cheque No.";
-                GenJournalLine."3E Sub Group Code" := HISRevenueStaging."Sub Group";
-                GenJournalLine."3E Receipt No." := COPYSTR(HISRevenueStaging."Receipt No.", 1, 20);
-                GenJournalLine."3E UHID" := HISRevenueStaging.UHID;
-                GenJournalLine."3E Validation Key" := HISRevenueStaging."Validation HIS Key";
-                GenJournalLine."3E Store Code" := HISRevenueStaging."Store Code";
-                GenJournalLine."3E Patient Name" := HISRevenueStaging."Patient Name";
-                GenJournalLine."3E Transaction Type" := HISRevenueStaging.TRANSACTION_TYPE;
-                GenJournalLine."3E Encounter No." := HISRevenueStaging."Encounter No.";
-                GenJournalLine.INSERT();
+    //             GenJournalLine.VALIDATE("External Document No.", HISRevenueStaging."External Document No.");
+    //             GenJournalLine."3E Narration" := COPYSTR(HISRevenueStaging."Line Narration", 1, 50);
+    //             GenJournalLine."3E HIS Module" := HISRevenueStaging."HIS Module";
+    //             GenJournalLine."3E HIS Document Type" := COPYSTR(HISRevenueStaging."HIS Document Type", 1, 60);
+    //             GenJournalLine."3E UTR No." := HISRevenueStaging."Cheque No.";
+    //             GenJournalLine."3E Sub Group Code" := HISRevenueStaging."Sub Group";
+    //             GenJournalLine."3E Receipt No." := COPYSTR(HISRevenueStaging."Receipt No.", 1, 20);
+    //             GenJournalLine."3E UHID" := HISRevenueStaging.UHID;
+    //             GenJournalLine."3E Validation Key" := HISRevenueStaging."Validation HIS Key";
+    //             GenJournalLine."3E Store Code" := HISRevenueStaging."Store Code";
+    //             GenJournalLine."3E Patient Name" := HISRevenueStaging."Patient Name";
+    //             GenJournalLine."3E Transaction Type" := HISRevenueStaging.TRANSACTION_TYPE;
+    //             GenJournalLine."3E Encounter No." := HISRevenueStaging."Encounter No.";
+    //             GenJournalLine.INSERT();
 
-                HISRevenueStaging."Created By" := USERID;
-                HISRevenueStaging."Created Date Time" := CURRENTDATETIME;
-                HISRevenueStaging."General Entries Created" := TRUE;
-                HISRevenueStaging.MODIFY();
-            UNTIL HISRevenueStaging.NEXT() = 0;
+    //             HISRevenueStaging."Created By" := USERID;
+    //             HISRevenueStaging."Created Date Time" := CURRENTDATETIME;
+    //             HISRevenueStaging."General Entries Created" := TRUE;
+    //             HISRevenueStaging.MODIFY();
+    //         UNTIL HISRevenueStaging.NEXT() = 0;
 
-    end;
+    // end;
 
     procedure InitGenJnlLineSettlementStaging()
     var

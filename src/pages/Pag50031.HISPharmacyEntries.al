@@ -211,7 +211,7 @@ page 50031 "3E HIS Pharmacy Entries"
                 var
                     HISPharmacyPost: Codeunit "3E HIS Integration Mgmt.";
                 begin
-                    HISPharmacyPost.InitGenJnlLineRevenueStaging();
+                    //HISPharmacyPost.InitGenJnlLineRevenueStaging();
 
                 end;
             }

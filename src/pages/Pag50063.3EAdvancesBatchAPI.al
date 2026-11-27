@@ -29,7 +29,7 @@ page 50063 "3E Advances Batch API"
                     end;
                 }
             }
-            part(RevenueLine; "3E Advances API")
+            part(RevenueLine; "3E HIS Advances API")
             {
                 Caption = 'Advances';
                 EntityName = 'advance';

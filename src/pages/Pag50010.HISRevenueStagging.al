@@ -1,13 +1,12 @@
+
 page 50010 "3E HIS Revenue Stagging"
 {
-
     ApplicationArea = All;
     Caption = 'HIS Revenue Stagging';
     PageType = List;
     Editable = true;
-
-    SourceTableView = Sorting("Entry No.") where("General Entries Created" = filter(false));
     SourceTable = "3E HIS Revenue Staging Table";
+    SourceTableView = Sorting("Entry No.") where("General Entries Created" = filter(false));
     UsageCategory = Lists;
 
     layout
@@ -18,154 +17,112 @@ page 50010 "3E HIS Revenue Stagging"
             {
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the value of the Entry No. field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Entry No. field.';
                     Editable = false;
                     Style = StrongAccent;
                     StyleExpr = true;
                 }
-                field("Document Type"; Rec."Document Type")
+                field("Collection Type"; Rec."Collection Type")
                 {
-                    ToolTip = 'Specifies the value of the Document Type field';
                     ApplicationArea = All;
-                    Visible = false;
-                }
-                field("HIS Document Type"; Rec."HIS Document Type")
-                {
-                    ToolTip = 'Specifies the value of the HIS Document Type field';
-                    ApplicationArea = All;
-                    Caption = 'Collection Type';
+                    ToolTip = 'Specifies the collection type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the value of the Document No. field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the document number.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the value of the Document Date field';
                     ApplicationArea = All;
-                }
-                field("Mode of Payment"; Rec."Mode of Payment")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Mode of Payment field.';
+                    ToolTip = 'Specifies the document date.';
                 }
                 field(Amount; Rec.Amount)
                 {
-                    ToolTip = 'Specifies the value of the Amount field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the collection amount.';
+                }
+                field(Cash; Rec.Cash)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the cash amount.';
+                }
+                field(Card; Rec.Card)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the card amount.';
+                }
+                field(Cheque; Rec.Cheque)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the cheque amount.';
+                }
+                field("Total Amount"; Rec."Total Amount")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the total collection amount.';
                 }
                 field("HIS Bill Type"; Rec."HIS Bill Type")
                 {
-                    ToolTip = 'Specifies the value of the HIS Bill Type field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the HIS bill type.';
                 }
                 field("External Document No."; Rec."External Document No.")
                 {
-                    ToolTip = 'Specifies the value of the External Document No. field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the external document number.';
                 }
-
-                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
+                field("Unit Code"; Rec."Unit Code")
                 {
-                    ToolTip = 'Specifies the value of the Shortcut Dimension 1 Code field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the unit code.';
                 }
-                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
+                field("Department Code"; Rec."Department Code")
                 {
-                    ToolTip = 'Specifies the value of the Shortcut Dimension 2 Code field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the department code.';
                 }
                 field("Cheque No."; Rec."Cheque No.")
                 {
-                    ToolTip = 'Specifies the value of the Cheque No. field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the cheque number.';
                 }
                 field("Cheque Date"; Rec."Cheque Date")
                 {
-                    ToolTip = 'Specifies the value of the Cheque Date field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the cheque date.';
                 }
                 field("Patient Name"; Rec."Patient Name")
                 {
-                    ToolTip = 'Specifies the value of the Patient Name field';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the patient name.';
                 }
-                field(UHID; Rec.UHID)
-                {
-                    ToolTip = 'Specifies the value of the UHID field';
-                    ApplicationArea = All;
-                }
-                field("Encounter No."; Rec."Encounter No.")
+                field(Doctor; Rec.Doctor)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Encounter No. field.';
+                    ToolTip = 'Specifies the doctor name.';
                 }
                 field("IP No."; Rec."IP No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the IP No. field.';
-                }
-
-                field("Package Patient"; Rec."Package Patient")
-                {
-                    ToolTip = 'Specifies the value of the Package Patient field';
-                    ApplicationArea = All;
-                    Visible = false;
-                }
-                field("HIS User ID"; Rec."HIS User ID")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the HIS User ID field.';
+                    ToolTip = 'Specifies the IP number.';
                 }
                 field("HIS User Name"; Rec."HIS User Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the HIS User Name field.';
+                    ToolTip = 'Specifies the HIS user name.';
                 }
-                field("Sponsor Code"; Rec."Sponsor Code")
+                field("General Entries Created"; Rec."General Entries Created")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Sponsor Code field.';
-                }
-                field("Sponsor Name"; Rec."Sponsor Name")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Sponsor Name field.';
-                }
-                field("Payer Code"; Rec."Payer Code")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Payer Code field.';
-                }
-                field("Payer Name"; Rec."Payer Name")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Payer Name field.';
-                }
-                field("Payor Category"; Rec."Payor Category")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Payor Category field.';
-                }
-                field("Error Description"; Rec."Error Description")
-                {
-                    ToolTip = 'Specifies the value of the Error Description field';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies whether general journal entries have been created.';
                     Editable = false;
-                    Visible = false;
-                }
-                field("Line No."; Rec."Line No.")
-                {
-                    ToolTip = 'Specifies the value of the Line No. field';
-                    ApplicationArea = All;
-                    Visible = false;
-
                 }
             }
         }
     }
+
     actions
     {
         area(Processing)
@@ -177,16 +134,17 @@ page 50010 "3E HIS Revenue Stagging"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ToolTip = 'Executes the Create Collection Entries action.';
-                Caption = 'Create Collection Entries';
-                trigger OnAction();
+                ToolTip = 'Creates general journal entries from revenue staging records.';
+                Caption = 'Create Revenue Entries';
+
+                trigger OnAction()
                 var
                     HISIntegration: Codeunit "3E HIS Integration Mgmt.";
                 begin
-                    HISIntegration.InitGenJnlLineRevenueStaging();
-
+                    //HISIntegration.InitGenJnlLineRevenueStaging();
                 end;
             }
+
             action("Post Revenue Entries")
             {
                 ApplicationArea = All;
@@ -194,17 +152,16 @@ page 50010 "3E HIS Revenue Stagging"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ToolTip = 'Executes the Post Collection Entries action.';
-                Caption = 'Post Collection Entries';
-                trigger OnAction();
+                ToolTip = 'Posts the revenue journal entries.';
+                Caption = 'Post Revenue Entries';
+
+                trigger OnAction()
                 var
                     HISIntegration: Codeunit "3E HIS Integration Mgmt.";
                 begin
-
                     HISIntegration.PostGenJnlLineEntries();
                 end;
             }
         }
     }
-
 }

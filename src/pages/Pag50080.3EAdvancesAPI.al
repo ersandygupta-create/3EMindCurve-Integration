@@ -1,10 +1,11 @@
-page 50080 "3E Advances API"
+
+page 50080 "3E HIS Advances API"
 {
     APIGroup = 'apiHIS';
     APIPublisher = 'mindcurve';
     APIVersion = 'v2.0';
     ApplicationArea = All;
-    Caption = '3eAdvancesAPI';
+    Caption = 'E3AdvanceAPI';
     DelayedInsert = true;
     EntityName = 'advance';
     EntitySetName = 'advances';
@@ -24,50 +25,53 @@ page 50080 "3E Advances API"
                     Caption = 'Entry No.';
                     Editable = false;
                 }
+                field(collectionType; Rec."Collection Type")
+                {
+                    Caption = 'Collection Type';
+                }
                 field(documentNo; Rec."Document No.")
                 {
                     Caption = 'Document No.';
-
                 }
                 field(documentDate; Rec."Document Date")
                 {
                     Caption = 'Document Date';
                 }
-                field(patientName; Rec."Patient Name")
+                field(amount; Rec.Amount)
                 {
-                    Caption = 'Patient Name';
+                    Caption = 'Amount';
                 }
-                field(uhid; Rec.UHID)
+                field(cash; Rec.Cash)
                 {
-                    Caption = 'UHID';
+                    Caption = 'Cash';
                 }
-                field(encounterNo; Rec."Encounter No.")
+                field(card; Rec.Card)
                 {
-                    Caption = 'Encounter No.';
+                    Caption = 'Card';
                 }
-                field(hisDocumentType; Rec."HIS Document Type")
+                field(cheque; Rec.Cheque)
                 {
-                    Caption = 'HIS Document Type';
+                    Caption = 'Cheque';
                 }
-                field(lineNo; Rec."Line No.")
+                field(totalAmount; Rec."Total Amount")
                 {
-                    Caption = 'Line No.';
+                    Caption = 'Total Amount';
                 }
-                field(accountType; Rec."Account Type")
+                field(hisBillType; Rec."HIS Bill Type")
                 {
-                    Caption = 'Account Type';
+                    Caption = 'HIS Bill Type';
                 }
                 field(externalDocumentNo; Rec."External Document No.")
                 {
                     Caption = 'External Document No.';
                 }
-                field(shortcutDimension1Code; Rec."Shortcut Dimension 1 Code")
+                field(unitCode; Rec."Unit Code")
                 {
-                    Caption = 'Shortcut Dimension 1 Code';
+                    Caption = 'Unit Code';
                 }
-                field(amount; Rec.Amount)
+                field(departmentCode; Rec."Department Code")
                 {
-                    Caption = 'Amount';
+                    Caption = 'Department Code';
                 }
                 field(chequeNo; Rec."Cheque No.")
                 {
@@ -77,57 +81,51 @@ page 50080 "3E Advances API"
                 {
                     Caption = 'Cheque Date';
                 }
-                field(validationHISKey; Rec."Validation HIS Key")
+                field(patientName; Rec."Patient Name")
                 {
-                    Caption = 'Validation HIS Key';
-                    trigger OnValidate()
-                    begin
-                        DuplicateCheck();
-                    end;
+                    Caption = 'Patient Name';
                 }
-                field(hisUserID; Rec."HIS User ID")
+                field(doctor; Rec.Doctor)
                 {
-                    Caption = 'HIS User ID';
+                    Caption = 'Doctor';
+                }
+                field(ipNo; Rec."IP No.")
+                {
+                    Caption = 'IP No.';
                 }
                 field(hisUserName; Rec."HIS User Name")
                 {
                     Caption = 'HIS User Name';
                 }
-                field(modeOfPayment; Rec."Mode of Payment")
-                {
-                    Caption = 'Mode of Payment';
-                }
-                field(sponsorCode; Rec."Sponsor Code")
-                {
-                    Caption = 'Sponsor Code';
-                }
-                field(sponsorName; Rec."Sponsor Name")
-                {
-                    Caption = 'Sponsor Name';
-                }
-                field(payerName; Rec."Payer Name")
-                {
-                    Caption = 'Payer Name';
-                }
-                field(payorCategory; Rec."Payor Category")
-                {
-                    Caption = 'Payor Category';
-                }
-                field(hisBillType; Rec."HIS Bill Type")
-                {
-                    Caption = 'HIS Bill Type';
-                }
             }
         }
     }
+
+    trigger OnInsertRecord(BelowxRec: Boolean): Boolean
+    begin
+        DuplicateCheck();
+    end;
+
+    trigger OnModifyRecord(): Boolean
+    begin
+        DuplicateCheck();
+    end;
 
     local procedure DuplicateCheck()
     var
         RevenueStaging: Record "3E HIS Revenue Staging Table";
     begin
-        RevenueStaging.SetRange("HIS Document Type", Rec."HIS Document Type");
-        RevenueStaging.SetRange("Validation HIS Key", Rec."Validation HIS Key");
-        if not RevenueStaging.IsEmpty then
-            error('Duplicate Entry');
+        if Rec."Document No." = '' then
+            exit;
+
+        RevenueStaging.SetRange("Collection Type", Rec."Collection Type");
+        RevenueStaging.SetRange("Document No.", Rec."Document No.");
+        RevenueStaging.SetFilter("Entry No.", '<>%1', Rec."Entry No.");
+
+        if not RevenueStaging.IsEmpty() then
+            Error(
+                'Duplicate Revenue Entry. Collection Type %1 and Document No. %2 already exist.',
+                Rec."Collection Type",
+                Rec."Document No.");
     end;
 }

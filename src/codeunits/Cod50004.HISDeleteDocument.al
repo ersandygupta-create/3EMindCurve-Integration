@@ -66,7 +66,7 @@ codeunit 50004 "3E HIS Delete Document"
                 HISRevenueEntry.Reset();
                 HISRevenueEntry.SetRange("Document No.", DeleteDocument."Document No.");
                 HISRevenueEntry.SetRange("Document Date", DeleteDocument."Posting Date");
-                HISRevenueEntry.SetRange("HIS Document Type", DeleteDocument."HIS Document Type");
+                HISRevenueEntry.SetRange("Collection Type", DeleteDocument."HIS Document Type");
                 if HISRevenueEntry.FindFirst() then
                     HISRevenueEntry.DeleteAll();
 
