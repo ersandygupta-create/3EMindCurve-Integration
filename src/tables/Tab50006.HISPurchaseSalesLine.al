@@ -230,6 +230,11 @@ table 50006 "3E HIS Purchase Line"
             Caption = 'Item Sub Type Name';
             DataClassification = CustomerContent;
         }
+        field(38; "VAT Amount"; Decimal)
+        {
+            Caption = 'VAT Amount';
+            DataClassification = CustomerContent;
+        }
 
     }
     keys

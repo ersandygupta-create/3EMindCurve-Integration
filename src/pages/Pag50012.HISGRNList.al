@@ -100,6 +100,21 @@ page 50012 "3E HIS GRN List"
     {
         area(Processing)
         {
+            action(GRNUploader)
+            {
+                ApplicationArea = All;
+                Caption = 'GRN Uploader';
+                Image = ImportExcel;
+                ToolTip = 'Uploads GRN headers and lines from an Excel workbook.';
+
+                trigger OnAction()
+                var
+                    GRNExcelUpload: Codeunit "3E HIS GRN Excel Upload";
+                begin
+                    GRNExcelUpload.Upload();
+                    CurrPage.Update(false);
+                end;
+            }
             action(RecDelete)
             {
                 Caption = 'Delete Selected';
@@ -116,6 +131,12 @@ page 50012 "3E HIS GRN List"
 
                     CurrPage.Update(false);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            actionref(GRNUploader_Promoted; GRNUploader)
+            {
             }
         }
     }
