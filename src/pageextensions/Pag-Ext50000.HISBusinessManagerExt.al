@@ -402,6 +402,30 @@ pageextension 50000 "3E HIS Business Manager RC" extends "Business Manager Role 
                         Caption = 'Created Revenue Cancel';
                     }
                 }
+                group("3E HIS Revenue Entries")
+                {
+                    Caption = 'Revenue Entries';
+                    action("3E Revenue Entries")
+                    {
+                        AccessByPermission = TableData "3E HIS Revenue Entries" = IMD;
+                        ApplicationArea = Basic, Suite;
+                        Image = Archive;
+                        RunObject = Page "3E HIS Create Revenue Entries";
+                        RunPageMode = Create;
+                        ToolTip = 'Executes the Revenue Entries action.';
+                        Caption = 'Create Revenue Entries';
+                    }
+                    action("3E Created HIS Revenue Entries")
+                    {
+                        AccessByPermission = TableData "3E HIS Revenue Entries" = IMD;
+                        ApplicationArea = Basic, Suite;
+                        Image = Archive;
+                        RunObject = Page "3E HIS Created Revenue Entries";
+                        RunPageMode = Create;
+                        ToolTip = 'Executes the Revenue Entries action.';
+                        Caption = 'Created Revenue Entries';
+                    }
+                }
                 group("3E HIS Settlement Staging")
                 {
                     Caption = 'Settlement Entries';

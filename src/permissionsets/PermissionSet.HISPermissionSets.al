@@ -109,6 +109,10 @@ permissionset 50000 "3E HIS Permission"
         page "3E Revenue HDR API" = X,
         page "3E Revenue Line API" = X,
         page "3E Settlements Batch API" = X,
-        page "3E Vendor Master API" = X;
+        page "3E Vendor Master API" = X,
+        table "3E HIS Revenue Entries" = X,
+        tabledata "3E HIS Revenue Entries" = RIMD,
+        page "3E HIS Create Revenue Entries" = X,
+        page "3E HIS Created Revenue Entries" = X;
 
 }
