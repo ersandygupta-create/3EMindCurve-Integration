@@ -47,9 +47,20 @@ pageextension 50000 "3E HIS Business Manager RC" extends "Business Manager Role 
                             ApplicationArea = Basic, Suite;
                             Caption = 'Revenue Setup';
                             Image = Setup;
+                            Visible = false;
                             RunObject = Page "3E HIS Revenue Setup";
                             RunPageMode = Create;
                             ToolTip = 'Executes the Revenue Setup action.';
+                        }
+                        action("3E Revenue Entries Setup")
+                        {
+                            ApplicationArea = Basic, Suite;
+                            Caption = 'Revenue Entries Setup';
+                            Image = Setup;
+                            Visible = true;
+                            RunObject = Page "3E HIS Revenue Entries Setup";
+                            RunPageMode = Create;
+                            ToolTip = 'Executes the Revenue Entries Setup action.';
                         }
                         action("3E Collection Setup")
                         {
@@ -357,6 +368,7 @@ pageextension 50000 "3E HIS Business Manager RC" extends "Business Manager Role 
                 group("3E HIS Revenue Invoice Entries")
                 {
                     Caption = 'Revenue Invoice Entries';
+                    Visible = false;
                     action("3E HIS Revenue Invoice")
                     {
                         AccessByPermission = TableData "3E HIS Revenue Header" = IMD;
@@ -381,6 +393,7 @@ pageextension 50000 "3E HIS Business Manager RC" extends "Business Manager Role 
                 group("3E HIS Revenue Cancel Entries")
                 {
                     Caption = 'Revenue Cancel Entries';
+                    Visible = false;
                     action("3E HIS Revenue Cancel")
                     {
                         AccessByPermission = TableData "3E HIS Revenue Header" = IMD;

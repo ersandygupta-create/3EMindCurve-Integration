@@ -139,10 +139,14 @@ page 50010 "3E HIS Revenue Stagging"
 
                 trigger OnAction()
                 var
+                    SelectedCollectionEntries: Record "3E HIS Revenue Staging Table";
                     HISIntegration: Codeunit "3E HIS Integration Mgmt.";
                 begin
-                    //HISIntegration.InitGenJnlLineRevenueStaging();
+                    CurrPage.SetSelectionFilter(SelectedCollectionEntries);
+                    HISIntegration.InitGenJnlLineRevenueStaging(SelectedCollectionEntries);
+                    CurrPage.Update(false);
                 end;
+
             }
 
             action("Post Revenue Entries")

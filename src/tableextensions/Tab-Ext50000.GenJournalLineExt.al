@@ -102,7 +102,12 @@ tableextension 50000 "3E Gen. Journal Line Exts" extends "Gen. Journal Line"
             Caption = 'Cheque Date';
             DataClassification = CustomerContent;
         }
-
-
+        field(50020; "3E Revenue Entry No."; Integer)
+        {
+            Caption = 'Revenue Entry No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+            TableRelation = "3E HIS Revenue Entries"."Entry No.";
+        }
     }
 }

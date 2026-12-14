@@ -216,4 +216,51 @@ page 50089 "3E HIS Create Revenue Entries"
             }
         }
     }
+    actions
+    {
+        area(Processing)
+        {
+            action(CreateRevenueEntries)
+            {
+                Caption = 'Create Revenue Entries';
+                Image = CreateLedgerBudget;
+                Promoted = true;
+                PromotedCategory = Process;
+                ToolTip = 'Creates general journal lines for the selected revenue entries.';
+
+                trigger OnAction()
+                var
+                    SelectedEntries: Record "3E HIS Revenue Entries";
+                    RevenueIntegration: Codeunit "3E HIS Revenue Entry Creation";
+                begin
+                    CurrPage.SaveRecord();
+                    CurrPage.SetSelectionFilter(SelectedEntries);
+                    RevenueIntegration.CreateRevenueEntries(SelectedEntries);
+                    CurrPage.Update(false);
+                end;
+            }
+            action(PostRevenueEntries)
+            {
+                Caption = 'Post Revenue Entries';
+                Image = PostBatch;
+                Promoted = true;
+                PromotedCategory = Process;
+                ToolTip = 'Posts the general journal lines for the selected revenue entries.';
+
+                trigger OnAction()
+                var
+                    SelectedEntries: Record "3E HIS Revenue Entries";
+                    RevenueIntegration: Codeunit "3E HIS Revenue Entry Creation";
+                begin
+                    CurrPage.SaveRecord();
+                    CurrPage.SetSelectionFilter(SelectedEntries);
+                    if not Confirm('Do you want to post the selected revenue entries?', false) then
+                        exit;
+                    RevenueIntegration.PostRevenueEntries(SelectedEntries);
+                    CurrPage.Update(false);
+                end;
+            }
+
+        }
+    }
 }

@@ -113,6 +113,9 @@ permissionset 50000 "3E HIS Permission"
         table "3E HIS Revenue Entries" = X,
         tabledata "3E HIS Revenue Entries" = RIMD,
         page "3E HIS Create Revenue Entries" = X,
-        page "3E HIS Created Revenue Entries" = X;
+        page "3E HIS Created Revenue Entries" = X,
+        table "3E HIS Revenue Entries Setup" = X,
+        tabledata "3E HIS Revenue Entries Setup" = RIMD,
+        page "3E HIS Revenue Entries Setup" = X;
 
 }
