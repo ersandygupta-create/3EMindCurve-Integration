@@ -135,7 +135,7 @@ page 50010 "3E HIS Revenue Stagging"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ToolTip = 'Creates general journal entries from revenue staging records.';
-                Caption = 'Create Revenue Entries';
+                Caption = 'Park collection entries';
 
                 trigger OnAction()
                 var
@@ -157,7 +157,7 @@ page 50010 "3E HIS Revenue Stagging"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ToolTip = 'Posts the revenue journal entries.';
-                Caption = 'Post Revenue Entries';
+                Caption = 'Post collection entries';
 
                 trigger OnAction()
                 var

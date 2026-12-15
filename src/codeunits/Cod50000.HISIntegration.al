@@ -1072,7 +1072,7 @@ codeunit 50000 "3E HIS Integration Mgmt."
                 PurchHeader.VALIDATE("Vendor Invoice No.", HISPurchaseSaleHeader."Vendor Invoice No.")
             else
                 PurchHeader."Vendor Cr. Memo No." := HISPurchaseSaleHeader."Vendor Invoice No.";
-            PurchHeader.VALIDATE("Location Code", HISPurchaseSaleHeader."Location Code");
+            PurchHeader.VALIDATE("Location Code", HISPurchaseSaleHeader."Shortcut Dimension 1 Code");
             PurchHeader.VALIDATE(PurchHeader."Shortcut Dimension 1 Code", HISPurchaseSaleHeader."Shortcut Dimension 1 Code");
             PurchHeader.VALIDATE(PurchHeader."Vendor Order No.", HISPurchaseSaleHeader."Purchase Order No.");
             PurchHeader.VALIDATE("Posting No. Series", '');
@@ -1108,10 +1108,10 @@ codeunit 50000 "3E HIS Integration Mgmt."
                         PurchLine.VALIDATE(Quantity, HISPurchaseSaleLine."Received QTY")
                     ELSE
                         PurchLine.VALIDATE(Quantity, HISPurchaseSaleLine."Free QTY");
-                    PurchLine.VALIDATE("Location Code", PurchHeader."Location Code");
+                    PurchLine.VALIDATE("Location Code", PurchHeader."Shortcut Dimension 1 Code");
                     PurchLine.VALIDATE("Direct Unit Cost", HISPurchaseSaleLine."Unit Cost");
                     PurchLine.VALIDATE(PurchLine."Shortcut Dimension 1 Code", PurchHeader."Shortcut Dimension 1 Code");
-                    //PurchLine.VALIDATE(PurchLine."Shortcut Dimension 2 Code", PurchHeader."Shortcut Dimension 2 Code");
+                    PurchLine.VALIDATE(PurchLine."Shortcut Dimension 2 Code", HISPurchaseSaleLine."Shortcut Dimension 2 Code");
                     PurchLine.Description := COPYSTR(HISPurchaseSaleLine."Item Name", 1, 100);
                     PurchLine.VALIDATE("Line Discount Amount", HISPurchaseSaleLine.Discount);
                     PurchLine."Vendor Item No." := HISPurchaseSaleLine."Item No.";
