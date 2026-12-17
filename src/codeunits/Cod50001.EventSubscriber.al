@@ -112,4 +112,15 @@ codeunit 50001 "3E HIS Event Subscriber"
         GenJournalLine."3E Payer Code" := SalesHeader."3E Payer Code";
         GenJournalLine."3E Payer Name" := SalesHeader."3E Payer Name";
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnBeforeModifyEvent', '', false, false)]
+    local procedure RequireVendorVATRegistrationNoOnModify(var Rec: Record Vendor; var xRec: Record Vendor; RunTrigger: Boolean)
+    begin
+        if Rec.IsTemporary() then
+            exit;
+
+        Rec.TestField("VAT Registration No.");
+    end;
+
+
 }
